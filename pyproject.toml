@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phoneme-roll"
+version = "0.1.0"
+description = "Turn text into phonemes and notes: invertible token IDs plus an animated piano-roll viewer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+phoneme-roll = "phoneme_roll:main"
+
+[tool.setuptools]
+py-modules = ["phoneme_roll", "piano_roll_codec", "phoneme_note_search"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
